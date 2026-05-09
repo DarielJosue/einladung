@@ -1,0 +1,754 @@
+/* src/css/global.css */
+/* ============================================================
+   ESTILOS GLOBALES - INVITACIÓN ELEGANTE
+   ============================================================ */
+
+:root {
+  /* Paleta de colores */
+  --color-bg-deep: #fdf5f0; /* antes era #1a1a2e */
+  --color-card-bg: #fdf5f0ae;
+  --color-card-border: rgba(255, 255, 255, 0.25);
+  --color-card-glow: rgba(255, 230, 210, 0.25);
+  --color-text-primary: #41342b; /* texto más oscuro para contraste */
+  --color-text-secondary: #443b35;
+  --color-text-dark: #241b15;
+  --color-accent: #c47a5a;
+  --color-accent-soft: #e0b8a2;
+  --color-accent-rose: #d4a0a0;
+  --color-btn-accept: #6b7861;
+  --color-btn-accept-hover: #a3b894;
+  --color-btn-decline: #b0958b;
+  --color-btn-decline-hover: #c4a89e;
+  --color-modal-bg: #fdf5f0ae;
+
+  /* Tipografías */
+  --font-display: "Cinzel", "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", "Times New Roman", serif;
+  --font-detail: "Raleway", "Helvetica Neue", sans-serif;
+
+  /* Dimensiones */
+  --card-max-width: 560px;
+  --card-padding: 2.5rem;
+  --card-border-radius: 24px;
+  --btn-border-radius: 50px;
+
+  /* Transiciones */
+  --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Reset y base */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* Lienzo 3D */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Contenedor de la invitación */
+.invitation-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: var(--card-max-width);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Tarjeta - Glassmorphism */
+.invitation-card {
+  background: var(--color-card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--card-border-radius);
+  padding: var(--card-padding);
+  width: 100%;
+  position: relative;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 80px var(--color-card-glow);
+  transition:
+    box-shadow var(--transition-smooth),
+    transform var(--transition-smooth);
+  animation: cardEntrance 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  will-change: transform, box-shadow;
+  transition:
+    opacity 0.5s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.invitation-card.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.invitation-card:hover {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.35),
+    0 4px 14px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 100px rgba(255, 210, 180, 0.22);
+}
+
+/* Ornamentos decorativos */
+.card-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0.5rem 0 0.3rem;
+  opacity: 0.7;
+}
+
+.ornament-line {
+  display: block;
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent-soft),
+    transparent
+  );
+  border-radius: 1px;
+}
+
+.ornament-diamond {
+  color: var(--color-accent);
+  font-size: 0.6rem;
+  animation: diamondPulse 3s ease-in-out infinite;
+}
+
+@keyframes diamondPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+.bottom-ornament {
+  margin: 0.3rem 0 0.5rem;
+}
+
+/* Contenido de la tarjeta */
+.card-content {
+  text-align: center;
+  padding: 0.3rem 0;
+}
+
+.invitation-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 12px rgba(200, 170, 140, 0.4);
+  line-height: 1.2;
+}
+
+.invitation-names {
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-accent-soft);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
+.invitation-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-detail);
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: var(--color-text-secondary);
+}
+
+.detail-icon {
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.detail-text {
+  line-height: 1.4;
+}
+
+.invitation-message {
+  margin-top: 1.3rem;
+  padding: 0 0.3rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* Botones */
+.card-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.4rem;
+  padding: 0 0.2rem;
+}
+
+.btn {
+  font-family: var(--font-detail);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.75rem 1.6rem;
+  border-radius: var(--btn-border-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-transform: uppercase;
+  outline: none;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn-accept {
+  background: rgba(139, 157, 124, 0.25);
+  border-color: rgba(163, 184, 148, 0.45);
+  color: #27411c;
+}
+.btn-accept:hover {
+  background: rgba(139, 157, 124, 0.45);
+  border-color: rgba(180, 200, 165, 0.65);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139, 157, 124, 0.3);
+}
+.btn-accept:active {
+  transform: translateY(-1px) scale(0.97);
+  transition: all 0.1s ease;
+}
+
+.btn-decline {
+  background: rgba(176, 149, 139, 0.2);
+  border-color: rgba(196, 168, 158, 0.4);
+  color: #be7049;
+}
+.btn-decline:hover {
+  background: rgba(176, 149, 139, 0.38);
+  border-color: rgba(200, 175, 165, 0.55);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(176, 149, 139, 0.25);
+}
+.btn-decline:active {
+  transform: translateY(-1px) scale(0.97);
+  transition: all 0.1s ease;
+}
+
+.btn-icon {
+  font-size: 0.7rem;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all var(--transition-smooth);
+}
+.btn:hover .btn-icon {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.btn-close {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--color-text-primary);
+  margin-top: 1rem;
+  padding: 0.6rem 1.8rem;
+  font-size: 0.8rem;
+}
+.btn-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 8, 15, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth);
+  padding: 1.5rem;
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: var(--color-modal-bg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--card-border-radius);
+  padding: 2rem 2rem 1.6rem;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  transform: translateY(30px) scale(0.9);
+  transition: transform var(--transition-bounce);
+  position: relative;
+}
+.modal-overlay.active .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-ornament {
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+  opacity: 0.8;
+}
+.modal-ornament.bottom {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.7rem;
+}
+
+.modal-message {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Chispas decorativas */
+.sparkle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--color-accent-soft);
+  border-radius: 50%;
+  animation: sparkleFloat 6s ease-in-out infinite;
+  opacity: 0;
+}
+.sparkle-1 {
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+  animation-duration: 7s;
+}
+.sparkle-2 {
+  top: 20%;
+  right: 12%;
+  animation-delay: 1.5s;
+  animation-duration: 6.5s;
+}
+.sparkle-3 {
+  top: 60%;
+  left: 8%;
+  animation-delay: 3s;
+  animation-duration: 8s;
+}
+.sparkle-4 {
+  top: 75%;
+  right: 18%;
+  animation-delay: 2s;
+  animation-duration: 5.5s;
+}
+.sparkle-5 {
+  top: 35%;
+  left: 50%;
+  animation-delay: 4s;
+  animation-duration: 7.5s;
+}
+.sparkle-6 {
+  top: 85%;
+  left: 40%;
+  animation-delay: 0.8s;
+  animation-duration: 6s;
+}
+
+@keyframes sparkleFloat {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  25% {
+    opacity: 0.9;
+    transform: translateY(-20px) scale(1.4);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(-35px) scale(0.8);
+  }
+  75% {
+    opacity: 0.7;
+    transform: translateY(-15px) scale(1.2);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  :root {
+    --card-padding: 1.6rem;
+    --card-max-width: 92vw;
+  }
+
+  .invitation-card {
+    border-radius: 18px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .invitation-title {
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .invitation-names {
+    font-size: 1.1rem;
+  }
+
+  .invitation-detail {
+    font-size: 0.8rem;
+    gap: 0.35rem;
+  }
+
+  .invitation-message {
+    font-size: 0.9rem;
+    margin-top: 0.9rem;
+  }
+
+  .card-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.78rem;
+  }
+
+  .modal-card {
+    padding: 1.5rem 1.2rem 1.2rem;
+    border-radius: 16px;
+  }
+  .modal-title {
+    font-size: 1.2rem;
+  }
+  .modal-message {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 400px) {
+  :root {
+    --card-padding: 1.2rem;
+  }
+
+  .invitation-title {
+    font-size: 1.3rem;
+  }
+
+  .invitation-names {
+    font-size: 0.95rem;
+  }
+
+  .invitation-detail {
+    font-size: 0.72rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .invitation-message {
+    font-size: 0.82rem;
+  }
+
+  .card-ornament .ornament-line {
+    width: 30px;
+  }
+  .btn {
+    font-size: 0.72rem;
+    padding: 0.6rem 1rem;
+  }
+  .sparkle {
+    display: none;
+  }
+}
+
+/* ============================================================
+   ACCESIBILIDAD - REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .invitation-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .sparkle {
+    display: none;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+  .btn:hover .btn-icon {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+/* ============================================================
+   UTILIDADES DE ACCESIBILIDAD
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scrollbar elegante */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+/* ─── Overlay de instrucción inicial ─── */
+.info-overlay {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInUp 0.8s ease-out;
+  pointer-events: auto;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s 0s;
+}
+
+.info-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s 0.4s;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 1.2rem 1.8rem;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  max-width: 320px;
+}
+
+.info-text {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+}
+
+.btn-close-info {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--color-text-primary);
+  font-family: var(--font-detail);
+  font-size: 0.8rem;
+  padding: 0.5rem 1.4rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background var(--transition-smooth);
+}
+.btn-close-info:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+/* ─── Botón de música flotante ─── */
+.music-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 300;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: var(--color-text-primary);
+}
+
+.music-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+.music-toggle.muted .music-icon {
+  text-decoration: line-through;
+  opacity: 0.6;
+}

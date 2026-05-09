@@ -1,0 +1,167 @@
+<!-- src/index.html -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación Especial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Raleway:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/global.css" />
+  </head>
+  <body>
+    <!-- Lienzo 3D de fondo -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Contenedor principal de la invitación -->
+    <main
+      class="invitation-wrapper"
+      role="main"
+      aria-label="Invitación principal"
+    >
+      <article class="invitation-card" id="invitationCard">
+        <!-- Decoración superior -->
+        <div class="card-ornament top-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamond">◆</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <!-- Contenido editable de la invitación -->
+        <div class="card-content">
+          <!-- TÍTULO: Cambia este texto por el título de tu invitación -->
+          <h1 class="invitation-title">Es bueno recordar donde iniciamos</h1>
+
+          <!-- NOMBRES O DEDICATORIA -->
+          <p class="invitation-names">Te invita Dariel</p>
+
+          <!-- FECHA: Cambia este texto por la fecha -->
+          <div class="invitation-detail">
+            <span class="detail-icon" aria-hidden="true">Día </span>
+            <span class="detail-text" id="invDate">jueves 14 de mayo</span>
+          </div>
+
+          <!-- HORA: Cambia este texto por la hora -->
+          <div class="invitation-detail">
+            <span class="detail-icon" aria-hidden="true">Hora </span>
+            <span class="detail-text" id="invTime">11:00 AM</span>
+          </div>
+
+          <!-- UBICACIÓN: Cambia este texto por la ubicación -->
+          <div class="invitation-detail">
+            <span class="detail-icon" aria-hidden="true">Lugar </span>
+            <span class="detail-text" id="invLocation"
+              >El pastelero, Liberia</span
+            >
+          </div>
+
+          <!-- MENSAJE PERSONALIZADO: Cambia este texto por tu mensaje -->
+          <p class="invitation-message" id="invMessage">
+            Quizá no sea un lugar muy lujoso, pero es donde inició una historiay
+            me encantaría revivir ese momento contigo. Además, el café es
+            demasiado rico y que mejor qué llevar a mi cafetera preferida.
+            ¿Vamos?
+          </p>
+        </div>
+
+        <!-- Decoración inferior -->
+        <div class="card-ornament bottom-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamond">◆</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="card-actions">
+          <button
+            class="btn btn-accept"
+            id="btnAccept"
+            aria-label="Aceptar invitación"
+          >
+            <span class="btn-text">Aceptar invitación</span>
+            <span class="btn-icon">✧</span>
+          </button>
+          <button
+            class="btn btn-decline"
+            id="btnDecline"
+            aria-label="Rechazar invitación"
+          >
+            <span class="btn-text">Rechazar invitación :( </span>
+            <span class="btn-icon">✧</span>
+          </button>
+        </div>
+      </article>
+      <!-- Audio de fondo -->
+      <audio id="bgMusic" loop preload="auto">
+        <source src="assets/audio/living-mice.mp3" type="audio/mpeg" />
+        Tu navegador no soporta audio.
+      </audio>
+
+      <!-- Botón de control de música -->
+      <button
+        class="music-toggle"
+        id="musicToggle"
+        aria-label="Silenciar / Activar música"
+        title="Música"
+      >
+        <span class="music-icon">🎵</span>
+      </button>
+    </main>
+    <!-- Aviso inicial de interacción -->
+    <div
+      class="info-overlay"
+      id="infoOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Consejo de uso"
+    >
+      <div class="info-card">
+        <p class="info-text">
+          Mantén presionado el fondo<br />para ocultar la tarjeta y admirar las
+          flores.<br />Vuelve a presionar para ver la invitación.
+        </p>
+        <button class="btn btn-close-info" id="btnCloseInfo">Entendido</button>
+      </div>
+    </div>
+    <!-- Modal para mensajes de respuesta -->
+    <div
+      class="modal-overlay"
+      id="modalOverlay"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-card" id="modalCard">
+        <div class="modal-ornament" aria-hidden="true">✧</div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-message" id="modalMessage"></p>
+        <button class="btn btn-close" id="btnCloseModal">Cerrar</button>
+        <div class="modal-ornament bottom" aria-hidden="true">✧</div>
+      </div>
+    </div>
+
+    <!-- Partículas decorativas CSS (sobre la tarjeta) -->
+    <div class="sparkle-container" aria-hidden="true">
+      <span class="sparkle sparkle-1"></span>
+      <span class="sparkle sparkle-2"></span>
+      <span class="sparkle sparkle-3"></span>
+      <span class="sparkle sparkle-4"></span>
+      <span class="sparkle sparkle-5"></span>
+      <span class="sparkle sparkle-6"></span>
+    </div>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
